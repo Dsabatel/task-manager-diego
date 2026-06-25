@@ -1,11 +1,11 @@
 import styles from './NewProject.module.css';
 
-const NewProject = () => {
+const NewProject = ({ handleView }) => {
   return (
     <section className={styles.formContainer}>
       <menu className={styles.actionsMenu}>
-        <li><button className={styles.cancelButton}>Cancel</button></li>
-        <li><button className={styles.saveButton}>Save</button></li>
+        <li><button onClick={() => handleView('NoProjectSelected')} className={styles.cancelButton}>Cancel</button></li>
+        <li><button onClick={() => handleView('ProjectSelected')} className={styles.saveButton}>Save</button></li>
       </menu>
       
       <form>
