@@ -1,0 +1,63 @@
+/* Estilos base del elemento <dialog> nativo */
+.toast {
+  padding: 1.5rem;
+  border-radius: 0.375rem;          /* rounded-md */
+  border: none;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+  max-width: 30rem;
+  width: 90%;
+  
+  /* Animación de entrada suave desde el centro */
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* 🟢 Clase para variaciones de Éxito */
+.success {
+  background-color: #f0fdf4; /* Fondo verde muy claro */
+  border-left: 4px solid #16a34a; /* Barra lateral verde */
+  color: #166534;
+}
+
+/* 🔴 Clase para variaciones de Error (La que usará tu profesor) */
+.error {
+  background-color: #fef2f2; /* Fondo rojo muy claro */
+  border-left: 4px solid #dc2626; /* Barra lateral roja */
+  color: #991b1b;
+}
+
+/* 💡 El fondo oscuro detrás del modal (Usa la clase del profe: bg-stone-900/90) */
+.toast::backdrop {
+  background-color: rgba(28, 25, 23, 0.9); /* backdrop:bg-stone-900/90 */
+  backdrop-filter: blur(4px); /* Opcional: añade un desenfoque moderno */
+}
+
+.toast h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.toast p {
+  margin-bottom: 1.5rem;
+}
+
+/* El botón de cerrar dentro del formulario del diálogo */
+.closeButton {
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  border: none;
+  background-color: #292524; /* bg-stone-800 */
+  color: #f5f5f4;
+  cursor: pointer;
+  float: right; /* Lo alinea a la derecha (text-right) */
+}
+
+.closeButton:hover {
+  background-color: #0c0a09;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+

@@ -1,3 +1,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+  margin: 0;
+  background-color: #f5f5f4; /* El equivalente vanilla a bg-stone-50 */
+  color: #1c1917;
+}
