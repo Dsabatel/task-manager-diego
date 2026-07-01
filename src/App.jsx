@@ -10,15 +10,8 @@ import WindowModal from './components/WindowModal.jsx';
 function App() {
   const [viewSelected, setViewSelected] = useState('NoProjectSelected');
   const [projects, setProjects] = useState([]);
-  const [datosModal, setDatosModal] = useState({
-    title: '',
-    messaje: '',
-    type: ''
-  });
 
   const modalRef = useRef(null);
-
-
 
   const handleView = (view) => {
     setViewSelected(view);
@@ -30,7 +23,12 @@ function App() {
 
   const handleAddProject = (project) => {
     if (!validateProject(project)) {
-      modalRef.current.open();
+      modalRef.current.open(
+        'An error occurred...',
+        'All fields must be completed.',
+        'error'
+      );
+      return;
     }
 
   }
@@ -53,11 +51,7 @@ function App() {
 
   return (
     <>
-    <WindowModal ref={modalRef} 
-    title={datosModal.title}
-    message={datosModal.mensaje}
-    type={datosModal.type}
-    ></WindowModal>
+    <WindowModal ref={modalRef} />
       <main className={styles.mainLayout}>
         <Sidebar handleView={handleView} />
         {componentToRender}
