@@ -28,7 +28,7 @@ function App() {
     setProjects((projects) => [...projects, { ...project, id: nextId, tasks: [] }]);
     setProjectSelected(nextId);
     setCurrentId((cId) => cId + 1);
-    setViewSelected('ProjectSelected');
+    handleView('ProjectSelected');
   }
 
   const handleAddProject = (project) => {
@@ -53,7 +53,7 @@ function App() {
       componentToRender = <NewProject handleView={handleView} onSave={handleAddProject} />;
       break;
     case 'ProjectSelected':
-      componentToRender = <ProjectSelected handleView={handleView} />;
+      componentToRender = <ProjectSelected handleView={handleView} projectSelected={projectSelected} projects={projects} />;
       break;
     default:
       componentToRender = <NoProjectSelected handleView={handleView} />;
@@ -63,7 +63,14 @@ function App() {
     <>
       <WindowModal ref={modalRef} />
       <main className={styles.mainLayout}>
-        <Sidebar handleView={handleView} />
+        <Sidebar handleView={handleView}
+          projectSelected={projectSelected}
+          projects={projects}
+          onSelectProject={(projectId) => {
+            setProjectSelected(projectId);
+            handleView('ProjectSelected');
+          }}
+        />
         {componentToRender}
       </main>
     </>
