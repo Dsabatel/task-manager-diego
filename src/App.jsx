@@ -9,6 +9,8 @@ import WindowModal from './components/WindowModal.jsx';
 
 function App() {
   const [viewSelected, setViewSelected] = useState('NoProjectSelected');
+  const [currentId, setCurrentId] = useState(0);
+  const [projectSelected, setProjectSelected] = useState({});
   const [projects, setProjects] = useState([]);
 
   const modalRef = useRef(null);
@@ -18,7 +20,15 @@ function App() {
   }
 
   const validateProject = ({ title, description, date }) => {
-    return title.trim() !== '' || description.trim() !== '' || date.trim() !== '';
+    return title.trim() !== '' && description.trim() !== '' && date.trim() !== '';
+  }
+
+  const addProject = (project) => {
+    const nextId = currentId;
+    setProjects((projects) => [...projects, { ...project, id: nextId, tasks: [] }]);
+    setProjectSelected(nextId);
+    setCurrentId((cId) => cId + 1);
+    setViewSelected('ProjectSelected');
   }
 
   const handleAddProject = (project) => {
@@ -30,7 +40,7 @@ function App() {
       );
       return;
     }
-
+    addProject(project);
   }
 
   let componentToRender;
@@ -51,7 +61,7 @@ function App() {
 
   return (
     <>
-    <WindowModal ref={modalRef} />
+      <WindowModal ref={modalRef} />
       <main className={styles.mainLayout}>
         <Sidebar handleView={handleView} />
         {componentToRender}
