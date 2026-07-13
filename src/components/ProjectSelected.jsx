@@ -1,6 +1,6 @@
 import styles from './ProjectSelected.module.css';
 
-const ProjectSelected = ({ projectSelected, projects }) => {
+const ProjectSelected = ({ projectSelected, projects, handleDeleteProject }) => {
     const project = projects.find(p => p.id === projectSelected);
 
     // Formateamos la fecha (ej: Dec 29, 2024)
@@ -16,7 +16,7 @@ const ProjectSelected = ({ projectSelected, projects }) => {
             <header className={styles.header}>
                 <div className={styles.titleRow}>
                     <h1 className={styles.title}>{project.title}</h1>
-                    <button className={styles.deleteButton}>Delete</button>
+                    <button className={styles.deleteButton} onClick={() => handleDeleteProject(projectSelected)} >Delete</button>
                 </div>
                 <p className={styles.date}>{formattedDate}</p>
                 <p className={styles.description}>{project.description}</p>

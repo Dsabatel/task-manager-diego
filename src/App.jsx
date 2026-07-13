@@ -44,6 +44,11 @@ function App() {
     addProject(project);
   }
 
+  const handleDeleteProject = (projectId) => {
+    setProjects((prevProjects) => prevProjects.filter(project => project.id !== projectId));
+    handleView('NoProjectSelected');
+  }
+
   let componentToRender;
 
   switch (viewSelected) {
@@ -54,7 +59,7 @@ function App() {
       componentToRender = <NewProject handleView={handleView} onSave={handleAddProject} />;
       break;
     case 'ProjectSelected':
-      componentToRender = <ProjectSelected projectSelected={projectSelected} projects={projects} />;
+      componentToRender = <ProjectSelected projectSelected={projectSelected} projects={projects} handleDeleteProject={handleDeleteProject} />;
       break;
     default:
       componentToRender = <NoProjectSelected handleView={handleView} />;
