@@ -2,7 +2,7 @@ import { useRef } from 'react';
 
 import styles from './ProjectSelected.module.css';
 
-const ProjectSelected = ({ projectSelected, projects, handleDeleteProject, handleNewTask }) => {
+const ProjectSelected = ({ projectSelected, projects, handleDeleteProject, handleNewTask, handleDeleteTask }) => {
     const task = useRef(null);
 
     const project = projects.find(p => p.id === projectSelected);
@@ -45,7 +45,7 @@ const ProjectSelected = ({ projectSelected, projects, handleDeleteProject, handl
                             return (
                                 <li key={t.id} className={styles.taskItem}>
                                     <span>{t.text}</span>
-                                    <button className={styles.clearButton}>Clear</button>
+                                    <button className={styles.clearButton} onClick={() => handleDeleteTask(t.id, projectSelected)} >Clear</button>
                                 </li>
                             );
                         })

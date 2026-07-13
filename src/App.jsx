@@ -90,6 +90,20 @@ function App() {
     addNewTask(projectId, task);
   }
 
+  const handleDeleteTask = (taskId, projectId) => {
+    setProjects((prevProjects) => {
+      return prevProjects.map((project) => {
+        if (project.id === projectId) {
+          return {
+            ...project,
+            tasks: project.tasks.filter((task) => task.id !== taskId)
+          };
+        }
+        return project;
+      });
+    });
+  }
+
   let componentToRender;
 
   switch (viewSelected) {
@@ -104,6 +118,7 @@ function App() {
         projects={projects}
         handleDeleteProject={handleDeleteProject}
         handleNewTask={handleNewTask}
+        handleDeleteTask={handleDeleteTask}
       />;
       break;
     default:
