@@ -6,6 +6,7 @@ import Sidebar from './components/Sidebar.jsx';
 import NoProjectSelected from './components/NoProjectSelected.jsx';
 import NewProject from './components/NewProject.jsx';
 import WindowModal from './components/WindowModal.jsx';
+import ProjectSelected from './components/ProjectSelected.jsx';
 
 function App() {
   const [viewSelected, setViewSelected] = useState('NoProjectSelected');
@@ -53,7 +54,7 @@ function App() {
       componentToRender = <NewProject handleView={handleView} onSave={handleAddProject} />;
       break;
     case 'ProjectSelected':
-      componentToRender = <ProjectSelected handleView={handleView} projectSelected={projectSelected} projects={projects} />;
+      componentToRender = <ProjectSelected projectSelected={projectSelected} projects={projects} />;
       break;
     default:
       componentToRender = <NoProjectSelected handleView={handleView} />;
