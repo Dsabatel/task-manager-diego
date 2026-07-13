@@ -1,6 +1,10 @@
+import { useRef } from 'react';
+
 import styles from './ProjectSelected.module.css';
 
-const ProjectSelected = ({ projectSelected, projects, handleDeleteProject }) => {
+const ProjectSelected = ({ projectSelected, projects, handleDeleteProject, handleNewTask }) => {
+    const task = useRef(null);
+
     const project = projects.find(p => p.id === projectSelected);
 
     // Formateamos la fecha (ej: Dec 29, 2024)
@@ -10,6 +14,11 @@ const ProjectSelected = ({ projectSelected, projects, handleDeleteProject }) => 
         day: 'numeric',
         timeZone: 'UTC'
     });
+
+    const onAddTask = () => {
+        handleNewTask(projectSelected, task.current.value)
+        task.current.value = '';
+    }
 
     return (
         <div className={styles.container}>
@@ -26,19 +35,23 @@ const ProjectSelected = ({ projectSelected, projects, handleDeleteProject }) => 
                 <h2 className={styles.tasksTitle}>Tasks</h2>
 
                 <div className={styles.addTaskRow}>
-                    <input type="text" className={styles.taskInput} />
-                    <button className={styles.addTaskButton}>Add Task</button>
+                    <input ref={task} type="text" className={styles.taskInput} />
+                    <button className={styles.addTaskButton} onClick={onAddTask} >Add Task</button>
                 </div>
 
                 <ul className={styles.tasksList}>
-                    <li className={styles.taskItem}>
-                        <span>Learn advanced concepts</span>
-                        <button className={styles.clearButton}>Clear</button>
-                    </li>
-                    <li className={styles.taskItem}>
-                        <span>Learn the basics</span>
-                        <button className={styles.clearButton}>Clear</button>
-                    </li>
+                    {project.tasks.length !== 0 ? (
+                        project.tasks.map((t) => {
+                            return (
+                                <li key={t.id} className={styles.taskItem}>
+                                    <span>{t.text}</span>
+                                    <button className={styles.clearButton}>Clear</button>
+                                </li>
+                            );
+                        })
+                    ) : (
+                        <p>You haven't added any tasks yet!</p>
+                    )}
                 </ul>
             </section>
         </div>

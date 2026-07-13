@@ -49,6 +49,47 @@ function App() {
     handleView('NoProjectSelected');
   }
 
+  const addNewTask = (projectId, taskText) => {
+    setProjects((prevProjects) => {
+      return prevProjects.map((project) => {
+        if (project.id === projectId) {
+          return {
+            ...project,
+            tasks: [
+              ...project.tasks,
+              {
+                id: Math.random().toString(),
+                text: taskText
+              }
+            ]
+          };
+        }
+        return project;
+      });
+    });
+  };
+
+  const handleNewTask = (projectId, task) => {
+    if (!task || task.trim() === '') {
+      modalRef.current.open(
+        'Invalid Task',
+        'The task description cannot be empty. Please enter a value.',
+        'error'
+      );
+      return;
+    }
+    const project = projects.find(p => p.id === projectId);
+    if (!validateProject(project)) {
+      modalRef.current.open(
+        'An error occurred...',
+        'Not a valid project.',
+        'error'
+      );
+      return;
+    }
+    addNewTask(projectId, task);
+  }
+
   let componentToRender;
 
   switch (viewSelected) {
@@ -59,7 +100,11 @@ function App() {
       componentToRender = <NewProject handleView={handleView} onSave={handleAddProject} />;
       break;
     case 'ProjectSelected':
-      componentToRender = <ProjectSelected projectSelected={projectSelected} projects={projects} handleDeleteProject={handleDeleteProject} />;
+      componentToRender = <ProjectSelected projectSelected={projectSelected}
+        projects={projects}
+        handleDeleteProject={handleDeleteProject}
+        handleNewTask={handleNewTask}
+      />;
       break;
     default:
       componentToRender = <NoProjectSelected handleView={handleView} />;

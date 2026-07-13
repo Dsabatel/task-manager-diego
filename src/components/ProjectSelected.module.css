@@ -73,6 +73,11 @@
   outline: none;
 }
 
+.taskInput:focus {
+  outline: 2px solid #3b82f6;     /* Borde azul claro (estilo Tailwind blue-500) */
+  outline-offset: 1px;            /* Separa el borde un píxel del input (opcional) */
+}
+
 .addTaskButton {
   background: none;
   border: none;
@@ -92,6 +97,7 @@
   border-radius: 0.375rem;        /* rounded-md */
   background-color: #f5f5f4;      /* bg-stone-100 */
   list-style: none;
+  background-color: #e8e8e6;
 }
 
 .taskItem {
